@@ -4,10 +4,10 @@
 // ─────────────────────────────────────────────────────────────
 
 export const site = {
-  name: "Northshore Roof Connect", // placeholder — replace with your brand name
+  name: "Roofing Broker",
   tagline: "Roofing referrals for homes and businesses",
-  phone: "(985) 555-0123", // placeholder
-  email: "hello@example.com", // placeholder
+  phone: "(504) 931-9187",
+  email: "Broker1024@gmail.com",
   homeBase: "Slidell, LA",
   serviceArea: "Slidell, the Northshore and Greater New Orleans",
   url: "https://roofing-brokerage-website.vercel.app",

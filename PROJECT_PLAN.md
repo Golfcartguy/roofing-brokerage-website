@@ -22,8 +22,8 @@ This is the source of truth for the project. Codex reads `AGENTS.md`, which poin
 
 ## 3. Still to decide (owner)
 
-- [ ] **Business/brand name** (placeholder: "Northshore Roof Connect") — edit `lib/site.ts`
-- [ ] **Phone number and email** — edit `lib/site.ts`
+- [x] **Business/brand name**: "Roofing Broker" (set in `lib/site.ts`)
+- [x] **Phone number and email**: (504) 931-9187, Broker1024@gmail.com (set in `lib/site.ts`)
 - [ ] **Service area** — Northshore only? Greater New Orleans? MS Gulf Coast?
 - [ ] **Domain name** to buy and connect in Vercel
 - [ ] **Legal review:** confirm Louisiana rules on roofing referrals, referral fees and advertising (LSLBC). Have the disclosure in `lib/site.ts` reviewed so the site never implies we are a licensed contractor.
