@@ -92,3 +92,37 @@ export async function deleteContractor(formData: FormData) {
   revalidatePath("/admin/contractors");
   redirect("/admin/contractors");
 }
+
+export async function saveReferral(formData: FormData) {
+  const { supabase } = await requireAdmin();
+  const id = text(formData, "id");
+  if (!id) return;
+  const contractorId = text(formData, "contractor_id");
+  const earningType = formData.get("earning_type");
+  const amountRaw = String(formData.get("earning_amount") ?? "").replace(/[$,\s]/g, "");
+  const amount = amountRaw === "" ? null : Number(amountRaw);
+  if (amount !== null && (!Number.isFinite(amount) || amount < 0 || amount > 1_000_000)) {
+    throw new Error("Enter the amount as a number, like 250 or 250.00.");
+  }
+
+  const { data: current } = await supabase.from("leads").select("status, referred_at, contractor_id").eq("id", id).maybeSingle();
+  if (!current) return;
+
+  const update: Record<string, unknown> = {
+    contractor_id: contractorId,
+    earning_type: earningType === "fee" || earningType === "discount" ? earningType : null,
+    earning_amount: amount,
+  };
+  // Assigning a contractor to a new or contacted lead marks it as referred.
+  if (contractorId && contractorId !== current.contractor_id) {
+    update.referred_at = new Date().toISOString();
+    if (current.status === "new" || current.status === "contacted") update.status = "referred";
+  }
+  if (!contractorId) update.referred_at = null;
+
+  const { error } = await supabase.from("leads").update(update).eq("id", id);
+  if (error) throw new Error(`Couldn't save the referral: ${error.message}`);
+  revalidatePath("/admin");
+  revalidatePath("/admin/stats");
+  revalidatePath(`/admin/leads/${id}`);
+}

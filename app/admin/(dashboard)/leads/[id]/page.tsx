@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import StatusBadge from "@/components/admin/StatusBadge";
 import StatusSelect from "@/components/admin/StatusSelect";
+import ReferralForm from "@/components/admin/ReferralForm";
 import { updateLeadNotes } from "@/app/admin/actions";
 import { requireAdmin } from "@/lib/admin/auth";
 import { formatDate, serviceLabel, type Lead } from "@/lib/admin/types";
@@ -16,6 +17,10 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
   const { data } = await supabase.from("leads").select("*").eq("id", id).maybeSingle();
   if (!data) notFound();
   const lead = data as Lead;
+  const { data: contractors } = await supabase
+    .from("contractors")
+    .select("id, name, company, active, license_expiry, insurance_expiry")
+    .order("name");
 
   const details: [string, string | null][] = [
     ["Phone", lead.phone],
@@ -78,6 +83,10 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
             <h2 className="font-display text-lg font-bold">Status</h2>
             <div className="mt-3"><StatusSelect id={lead.id} status={lead.status} /></div>
             <p className="mt-2 text-xs text-slate-soft">Last updated {formatDate(lead.updated_at, true)}</p>
+          </section>
+          <section className="rounded-xl border border-charcoal/10 bg-white p-5">
+            <h2 className="font-display text-lg font-bold">Referral</h2>
+            <ReferralForm lead={lead} contractors={contractors ?? []} />
           </section>
           <section className="rounded-xl border border-charcoal/10 bg-white p-5">
             <h2 className="font-display text-lg font-bold">Notes</h2>
