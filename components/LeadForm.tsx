@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { upload } from "@vercel/blob/client";
+import PhotoPicker, { type PickedPhoto } from "@/components/PhotoPicker";
 import { disclosure } from "@/lib/site";
 
 const roofTypes = ["Asphalt shingle", "Metal", "Flat / low-slope", "Tile", "Not sure"];
@@ -11,13 +13,40 @@ export default function LeadForm({ defaultService = "" }: { defaultService?: str
   const router = useRouter();
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
   const [error, setError] = useState("");
+  const [photos, setPhotos] = useState<PickedPhoto[]>([]);
+  const [photoError, setPhotoError] = useState("");
+  const [progress, setProgress] = useState("");
+
+  async function uploadPhotos() {
+    const urls: string[] = [];
+    for (const [i, p] of photos.entries()) {
+      setProgress(`Uploading photo ${i + 1} of ${photos.length}…`);
+      const safeName = p.file.name.replace(/[^\w.-]+/g, "-").slice(-80) || "photo.jpg";
+      const blob = await upload(`lead-photos/${safeName}`, p.file, {
+        access: "public",
+        handleUploadUrl: "/api/upload",
+        multipart: p.file.size > 5 * 1024 * 1024,
+      });
+      urls.push(blob.url);
+    }
+    setProgress("");
+    return urls;
+  }
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setStatus("sending");
     setError("");
-    const data = Object.fromEntries(new FormData(e.currentTarget).entries());
+    const data: Record<string, unknown> = Object.fromEntries(new FormData(e.currentTarget).entries());
     try {
+      if (photos.length) {
+        try {
+          data.photos = await uploadPhotos();
+        } catch {
+          setProgress("");
+          throw new Error("We couldn't upload your photos. Remove them and submit again, or call us and we'll get them another way.");
+        }
+      }
       const res = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -124,12 +153,18 @@ export default function LeadForm({ defaultService = "" }: { defaultService?: str
         </div>
       </fieldset>
 
+      <fieldset>
+        <legend className="sr-only">Photos</legend>
+        <PhotoPicker photos={photos} onChange={setPhotos} onError={setPhotoError} disabled={status === "sending"} />
+        {photoError && <p className="mt-2 text-sm text-red-700">{photoError}</p>}
+      </fieldset>
+
       <p className="rounded-md bg-sand p-4 text-xs leading-relaxed text-slate-soft">{disclosure}</p>
 
       {status === "error" && <p className="rounded-md bg-red-50 p-3 text-sm text-red-700">{error}</p>}
 
       <button type="submit" disabled={status === "sending"} className="btn-primary w-full disabled:opacity-60 sm:w-auto">
-        {status === "sending" ? "Sending…" : "Submit My Request"}
+        {status === "sending" ? progress || "Sending…" : "Submit My Request"}
       </button>
       <p className="text-xs text-slate-soft">
         By submitting, you agree to be contacted and to our{" "}

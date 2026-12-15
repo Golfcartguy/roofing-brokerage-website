@@ -42,7 +42,21 @@ Without this, form submissions only show in Vercel → Project → **Logs** (sea
 
 > Note: `onboarding@resend.dev` can only send to the email you signed up to Resend with. Verify your own domain in Resend to send from your business address.
 
-### Step 4 — Connect Codex
+### Step 4 — Turn on photo uploads (optional)
+Customers can attach up to 5 photos (10 MB each) to their request. The photos are stored in **Vercel Blob**, and the links are included in the lead email. Until you do this step, the form still works, but anyone who adds photos sees a message asking them to remove them or call you.
+1. In Vercel, open your project and click the **Storage** tab.
+2. Click **Create Database** (or **Connect Database**), choose **Blob**, and click **Continue**.
+3. Name it `lead-photos`, choose **Public** access, and click **Create**.
+   - Public means anyone who has a photo's link can view it. Each link includes a long random code, so it can't be guessed.
+4. When asked which environments to connect, keep **Production**, **Preview** and **Development** checked, then click **Connect**.
+5. Go to **Settings → Environment Variables** and check that `BLOB_READ_WRITE_TOKEN` is listed.
+   - If you only see `BLOB_STORE_ID`, open the Blob store, go to its **Settings** (or **Tokens**), create a read-write token, and add it yourself as `BLOB_READ_WRITE_TOKEN`.
+6. Go to **Deployments → ⋯ on the latest → Redeploy**.
+7. Submit a test request with a photo. The lead email should list a link for each photo, and the photo should show in the Blob store's **Browser** tab.
+
+To delete photos later (for example, after a job is done), open the Blob store's **Browser** tab, select the files and delete them.
+
+### Step 5 — Connect Codex
 1. In Codex, connect your GitHub account and select the `roofing-brokerage-website` repo.
 2. Codex automatically reads `AGENTS.md`, which tells it the rules and points to `PROJECT_PLAN.md`.
 3. Give it one task at a time, for example:

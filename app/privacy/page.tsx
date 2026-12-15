@@ -29,6 +29,7 @@ export default function Privacy() {
           <li>Your email address</li>
           <li>The property address and ZIP code</li>
           <li>Project details, such as the type of property, the service you need, roof type and size, your timeline, and your description of the problem</li>
+          <li>Photos of the roof or property, if you choose to upload them</li>
         </ul>
         <p>Like most websites, our hosting provider may also record basic technical information, such as your IP address and browser type, to keep the site running and secure.</p>
       </section>
@@ -47,6 +48,7 @@ export default function Privacy() {
 
       <section>
         <h2>How long we keep it</h2>
+        <p>Photos you upload are stored with our file storage provider at a private, hard-to-guess web link. Anyone who has the link can view the photo, so we share these links only with the contractor we refer you to.</p>
         <p>We keep your request for as long as we need it to handle your referral and keep our business records. You can ask us to delete it at any time.</p>
       </section>
 
