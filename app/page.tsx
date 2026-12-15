@@ -15,9 +15,30 @@ const services = [
   { title: "Roof Replacement", text: "Full tear-offs and new roofs from contractors with a proven track record.", href: "/request?service=replacement" },
 ];
 
+// LocalBusiness structured data for search engines. All values come from lib/site.ts.
+const [city, region] = site.homeBase.split(",").map((s) => s.trim());
+const localBusiness = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": `${site.url}/#business`,
+  name: site.name,
+  description: `${site.tagline}. ${site.name} is a referral service that connects property owners with independent roofing contractors.`,
+  url: site.url,
+  telephone: site.phone,
+  email: site.email,
+  image: `${site.url}/opengraph-image`,
+  logo: `${site.url}/icon.svg`,
+  address: { "@type": "PostalAddress", addressLocality: city, addressRegion: region, addressCountry: "US" },
+  areaServed: site.serviceArea.split(/,| and /).map((s) => s.trim()).filter(Boolean).map((name) => ({ "@type": "AdministrativeArea", name })),
+};
+
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusiness).replace(/</g, "\\u003c") }}
+      />
       {/* Hero */}
       <section className="bg-gradient-to-b from-brand-50 to-white">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 md:grid-cols-2 md:py-24">
