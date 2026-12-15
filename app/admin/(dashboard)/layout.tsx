@@ -9,6 +9,7 @@ export const dynamic = "force-dynamic";
 
 const links = [
   { href: "/admin", label: "Leads" },
+  { href: "/admin/contractors", label: "Contractors" },
 ];
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
