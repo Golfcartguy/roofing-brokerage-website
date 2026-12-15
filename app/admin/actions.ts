@@ -45,3 +45,50 @@ export async function updateLeadNotes(formData: FormData) {
   if (error) throw new Error(`Couldn't save the notes: ${error.message}`);
   revalidatePath(`/admin/leads/${id}`);
 }
+
+function text(formData: FormData, key: string, max = 200) {
+  const v = String(formData.get(key) ?? "").trim().slice(0, max);
+  return v || null;
+}
+
+function date(formData: FormData, key: string) {
+  const v = String(formData.get(key) ?? "");
+  return /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null;
+}
+
+export async function saveContractor(formData: FormData) {
+  const { supabase } = await requireAdmin();
+  const id = text(formData, "id");
+  const name = text(formData, "name");
+  if (!name) throw new Error("A contractor needs a name.");
+  const other = String(formData.get("other_areas") ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+  const row = {
+    name,
+    company: text(formData, "company"),
+    phone: text(formData, "phone", 40),
+    email: text(formData, "email"),
+    license_number: text(formData, "license_number", 80),
+    license_expiry: date(formData, "license_expiry"),
+    insurance_expiry: date(formData, "insurance_expiry"),
+    services: formData.getAll("services").map(String).slice(0, 30),
+    areas: [...new Set([...formData.getAll("areas").map(String), ...other])].slice(0, 50),
+    notes: text(formData, "notes", 5000),
+    active: formData.get("active") === "on",
+  };
+  const { error } = id
+    ? await supabase.from("contractors").update(row).eq("id", id)
+    : await supabase.from("contractors").insert(row);
+  if (error) throw new Error(`Couldn't save the contractor: ${error.message}`);
+  revalidatePath("/admin/contractors");
+  redirect("/admin/contractors");
+}
+
+export async function deleteContractor(formData: FormData) {
+  const { supabase } = await requireAdmin();
+  const id = text(formData, "id");
+  if (!id) return;
+  const { error } = await supabase.from("contractors").delete().eq("id", id);
+  if (error) throw new Error(`Couldn't delete the contractor: ${error.message}`);
+  revalidatePath("/admin/contractors");
+  redirect("/admin/contractors");
+}

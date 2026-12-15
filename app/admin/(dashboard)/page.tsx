@@ -3,6 +3,7 @@ import Link from "next/link";
 import StatusBadge from "@/components/admin/StatusBadge";
 import StatusSelect from "@/components/admin/StatusSelect";
 import { requireAdmin } from "@/lib/admin/auth";
+import { EXPIRY_WARNING_DAYS, needsAttention } from "@/lib/admin/contractors";
 import { LEAD_STATUSES, STATUS_LABELS, formatDate, isLeadStatus, serviceLabel, type Lead } from "@/lib/admin/types";
 
 export const metadata: Metadata = { title: "Leads" };
@@ -26,9 +27,18 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
   const { data: counts } = await supabase.from("leads").select("status");
   const countBy = (s: string) => (counts ?? []).filter((r) => r.status === s).length;
 
+  const { data: expiring } = await supabase.from("contractors").select("license_expiry, insurance_expiry").eq("active", true);
+  const flagged = (expiring ?? []).filter(needsAttention).length;
+
   return (
     <div>
       <h1 className="font-display text-3xl font-extrabold">Leads</h1>
+
+      {flagged > 0 && (
+        <Link href="/admin/contractors" className="mt-4 block rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 hover:border-amber-400">
+          <strong>{flagged} contractor{flagged === 1 ? "" : "s"}</strong> {flagged === 1 ? "has" : "have"} a license or insurance expiring within {EXPIRY_WARNING_DAYS} days or already expired. View contractors →
+        </Link>
+      )}
 
       <nav className="mt-5 flex flex-wrap gap-2 text-sm" aria-label="Filter by status">
         <FilterLink href="/admin" active={!filter} label={`All (${counts?.length ?? 0})`} />
