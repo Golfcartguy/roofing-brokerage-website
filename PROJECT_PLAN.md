@@ -59,7 +59,7 @@ Pages above, lead form, email notification, disclosure in footer and form, mobil
 - ✅ Add `/privacy` and `/terms` pages (drafts, need legal review)
 - Add Google Analytics or Vercel Analytics
 - ✅ Add `sitemap.ts` and `robots.ts` (plus social share image, favicon and LocalBusiness structured data)
-- Photo upload on the lead form (Supabase Storage or Vercel Blob)
+- ✅ Photo upload on the lead form (Vercel Blob; see README Step 4)
 
 ### Phase 3 — Owner dashboard (private, login required)
 Using **Supabase** (database + auth):

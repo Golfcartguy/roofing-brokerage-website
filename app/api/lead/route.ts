@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { MAX_PHOTOS, isBlobPhotoUrl } from "@/lib/photos";
 
 // Receives the "Request Roofing Assistance" form.
 // Phase 1: emails the lead to you via Resend (if keys are set) and logs it.
@@ -34,12 +35,20 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Please fill in your name, phone, ZIP code and what you need." }, { status: 400 });
   }
 
+  // Optional photo links from Vercel Blob (uploaded by the browser before submitting)
+  const photos = (Array.isArray(body.photos) ? body.photos : [])
+    .filter((u): u is string => typeof u === "string" && isBlobPhotoUrl(u))
+    .slice(0, MAX_PHOTOS);
+
   const receivedAt = new Date().toISOString();
-  console.log("NEW LEAD", JSON.stringify({ ...lead, receivedAt }));
+  console.log("NEW LEAD", JSON.stringify({ ...lead, photos, receivedAt }));
 
   const { RESEND_API_KEY, LEAD_NOTIFY_EMAIL, LEAD_FROM_EMAIL } = process.env;
   if (RESEND_API_KEY && LEAD_NOTIFY_EMAIL) {
     const rows = FIELDS.map((f) => `<tr><td style="padding:4px 12px 4px 0;color:#5b6470">${f}</td><td style="padding:4px 0"><b>${escapeHtml(lead[f] || "—")}</b></td></tr>`).join("");
+    const photoHtml = photos.length
+      ? `<h3>Photos (${photos.length})</h3><ol>${photos.map((u, i) => `<li><a href="${escapeHtml(u)}">Photo ${i + 1}</a></li>`).join("")}</ol>`
+      : "<p style=\"color:#5b6470\">No photos attached.</p>";
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
@@ -48,7 +57,7 @@ export async function POST(req: Request) {
         to: LEAD_NOTIFY_EMAIL.split(",").map((s) => s.trim()),
         reply_to: lead.email || undefined,
         subject: `New roofing lead: ${lead.propertyType} ${lead.service} — ${lead.zip}`,
-        html: `<h2>New roofing lead</h2><table>${rows}</table><p style="color:#5b6470">Received ${receivedAt}</p>`,
+        html: `<h2>New roofing lead</h2><table>${rows}</table>${photoHtml}<p style="color:#5b6470">Received ${receivedAt}</p>`,
       }),
     });
     if (!res.ok) {
