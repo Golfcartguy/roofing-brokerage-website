@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { disclosure } from "@/lib/site";
@@ -130,6 +131,10 @@ export default function LeadForm({ defaultService = "" }: { defaultService?: str
       <button type="submit" disabled={status === "sending"} className="btn-primary w-full disabled:opacity-60 sm:w-auto">
         {status === "sending" ? "Sending…" : "Submit My Request"}
       </button>
+      <p className="text-xs text-slate-soft">
+        By submitting, you agree to be contacted and to our{" "}
+        <Link href="/privacy" className="font-semibold text-brand-600 underline">Privacy Policy</Link>.
+      </p>
     </form>
   );
 }

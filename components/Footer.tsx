@@ -30,8 +30,12 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-white/10">
-        <p className="mx-auto max-w-6xl px-5 py-6 text-xs leading-relaxed text-white/60">
+        <p className="mx-auto max-w-6xl px-5 pt-6 pb-3 text-xs leading-relaxed text-white/60">
           {disclosure} © {new Date().getFullYear()} {site.name}.
+        </p>
+        <p className="mx-auto flex max-w-6xl gap-5 px-5 pb-6 text-xs text-white/60">
+          <Link href="/privacy" className="hover:text-white">Privacy Policy</Link>
+          <Link href="/terms" className="hover:text-white">Terms of Use</Link>
         </p>
       </div>
     </footer>
