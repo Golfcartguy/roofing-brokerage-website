@@ -36,7 +36,7 @@ export default function Home() {
               <a href="#services" className="btn-secondary">Explore Roofing Services</a>
             </div>
             <ul className="mt-8 grid gap-2 text-sm text-slate-soft sm:grid-cols-2">
-              {["Free for property owners", "Licensed & insured roofers", "Residential and commercial", `Serving ${site.serviceArea.split(",")[0]} & beyond`].map((t) => (
+              {["Free for property owners", "Licensed & insured roofers", "Residential and commercial", `Serving ${site.serviceArea}`].map((t) => (
                 <li key={t} className="flex gap-2"><Check /> {t}</li>
               ))}
             </ul>
