@@ -1,10 +1,11 @@
 import Link from "next/link";
+import { areas } from "@/lib/areas";
 import { disclosure, nav, site } from "@/lib/site";
 
 export default function Footer() {
   return (
     <footer className="bg-charcoal text-white/80">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-3">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-4">
         <div>
           <p className="font-display text-lg font-bold text-white">{site.name}</p>
           <p className="mt-2 text-sm">{site.tagline}</p>
@@ -19,6 +20,14 @@ export default function Footer() {
               </li>
             ))}
             <li><Link href="/request" className="hover:text-white">Request Roofing Assistance</Link></li>
+          </ul>
+        </div>
+        <div>
+          <p className="text-sm font-semibold uppercase tracking-wider text-white">Areas We Serve</p>
+          <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm md:grid-cols-1">
+            {areas.map((a) => (
+              <li key={a.slug}><Link href={`/areas/${a.slug}`} className="hover:text-white">{a.city}</Link></li>
+            ))}
           </ul>
         </div>
         <div>
