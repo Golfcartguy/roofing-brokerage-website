@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
 import { MAX_PHOTOS, isBlobPhotoUrl } from "@/lib/photos";
+import { createServiceClient } from "@/lib/supabase/admin";
 
 // Receives the "Request Roofing Assistance" form.
 // Phase 1: emails the lead to you via Resend (if keys are set) and logs it.
-// Phase 2 (see PROJECT_PLAN.md): also save it to a Supabase database.
+// Also saves it to the Supabase "leads" table when Supabase is set up (see README).
 
 const FIELDS = [
   "name", "phone", "email", "contactMethod", "address", "zip",
@@ -42,6 +43,27 @@ export async function POST(req: Request) {
 
   const receivedAt = new Date().toISOString();
   console.log("NEW LEAD", JSON.stringify({ ...lead, photos, receivedAt }));
+
+  // Save to the owner dashboard database. If this fails, the email and log still have the lead.
+  const db = createServiceClient();
+  if (db) {
+    const { error } = await db.from("leads").insert({
+      name: lead.name,
+      phone: lead.phone,
+      email: lead.email || null,
+      contact_method: lead.contactMethod || null,
+      address: lead.address || null,
+      zip: lead.zip,
+      property_type: lead.propertyType || null,
+      service: lead.service,
+      roof_type: lead.roofType || null,
+      roof_size: lead.roofSize || null,
+      timeline: lead.timeline || null,
+      description: lead.description || null,
+      photos,
+    });
+    if (error) console.error("Supabase insert error", error.message);
+  }
 
   const { RESEND_API_KEY, LEAD_NOTIFY_EMAIL, LEAD_FROM_EMAIL } = process.env;
   if (RESEND_API_KEY && LEAD_NOTIFY_EMAIL) {

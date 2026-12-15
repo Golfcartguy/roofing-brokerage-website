@@ -64,7 +64,7 @@ Pages above, lead form, email notification, disclosure in footer and form, mobil
 
 ### Phase 3 — Owner dashboard (private, login required)
 Using **Supabase** (database + auth):
-- `leads` table: every form submission, with status (new → contacted → referred → won/lost)
+- ✅ `leads` table: every form submission, with status (new → contacted → referred → won/lost). Schema in `supabase/schema.sql`
 - `contractors` table: name, company, phone, license #, license expiry, insurance expiry, service types, areas
 - Assign a lead to a contractor; track referral fee / discount owed
 - Alerts when a contractor's license or insurance is about to expire
