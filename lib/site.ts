@@ -9,7 +9,7 @@ export const site = {
   phone: "(504) 931-9187",
   email: "Broker1024@gmail.com",
   homeBase: "Slidell, LA",
-  serviceArea: "Slidell, the Northshore and Greater New Orleans",
+  serviceArea: "Louisiana and Mississippi",
   url: "https://roofing-brokerage-website.vercel.app",
 };
 
