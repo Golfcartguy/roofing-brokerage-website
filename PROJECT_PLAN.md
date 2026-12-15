@@ -40,7 +40,7 @@ This is the source of truth for the project. Codex reads `AGENTS.md`, which poin
 | Request Roofing Assistance (lead form) | `/request` | ✅ Built |
 | Thank-you page | `/thank-you` | ✅ Built |
 | Lead API | `/api/lead` | ✅ Built (email + log) |
-| Privacy Policy / Terms | `/privacy`, `/terms` | ⬜ Phase 2 |
+| Privacy Policy / Terms | `/privacy`, `/terms` | ✅ Built (draft, needs legal review) |
 | Service-area pages (Slidell, Mandeville, Covington…) | `/areas/[city]` | ⬜ Phase 3 (SEO) |
 
 ## 5. Lead form fields
@@ -56,7 +56,7 @@ Pages above, lead form, email notification, disclosure in footer and form, mobil
 - Replace placeholders in `lib/site.ts`; add real photos
 - Connect custom domain in Vercel
 - Add Resend keys in Vercel env vars and verify a sending domain
-- Add `/privacy` and `/terms` pages
+- ✅ Add `/privacy` and `/terms` pages (drafts, need legal review)
 - Add Google Analytics or Vercel Analytics
 - Add `sitemap.ts` and `robots.ts`
 - Photo upload on the lead form (Supabase Storage or Vercel Blob)
