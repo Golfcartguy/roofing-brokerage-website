@@ -1,0 +1,61 @@
+import { NextResponse } from "next/server";
+
+// Receives the "Request Roofing Assistance" form.
+// Phase 1: emails the lead to you via Resend (if keys are set) and logs it.
+// Phase 2 (see PROJECT_PLAN.md): also save it to a Supabase database.
+
+const FIELDS = [
+  "name", "phone", "email", "contactMethod", "address", "zip",
+  "propertyType", "service", "roofType", "roofSize", "timeline", "description",
+] as const;
+
+function clean(v: unknown, max = 2000) {
+  return typeof v === "string" ? v.trim().slice(0, max) : "";
+}
+
+function escapeHtml(s: string) {
+  return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+}
+
+export async function POST(req: Request) {
+  let body: Record<string, unknown>;
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+  }
+
+  // Bot trap: real people never fill this hidden field
+  if (clean(body.company_website)) return NextResponse.json({ ok: true });
+
+  const lead = Object.fromEntries(FIELDS.map((f) => [f, clean(body[f])])) as Record<(typeof FIELDS)[number], string>;
+
+  if (!lead.name || !lead.phone || !/^\d{5}$/.test(lead.zip) || !lead.service) {
+    return NextResponse.json({ error: "Please fill in your name, phone, ZIP code and what you need." }, { status: 400 });
+  }
+
+  const receivedAt = new Date().toISOString();
+  console.log("NEW LEAD", JSON.stringify({ ...lead, receivedAt }));
+
+  const { RESEND_API_KEY, LEAD_NOTIFY_EMAIL, LEAD_FROM_EMAIL } = process.env;
+  if (RESEND_API_KEY && LEAD_NOTIFY_EMAIL) {
+    const rows = FIELDS.map((f) => `<tr><td style="padding:4px 12px 4px 0;color:#5b6470">${f}</td><td style="padding:4px 0"><b>${escapeHtml(lead[f] || "—")}</b></td></tr>`).join("");
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from: LEAD_FROM_EMAIL || "onboarding@resend.dev",
+        to: LEAD_NOTIFY_EMAIL.split(",").map((s) => s.trim()),
+        reply_to: lead.email || undefined,
+        subject: `New roofing lead: ${lead.propertyType} ${lead.service} — ${lead.zip}`,
+        html: `<h2>New roofing lead</h2><table>${rows}</table><p style="color:#5b6470">Received ${receivedAt}</p>`,
+      }),
+    });
+    if (!res.ok) {
+      console.error("Resend error", res.status, await res.text());
+      // Still tell the customer it worked; the lead is in the logs.
+    }
+  }
+
+  return NextResponse.json({ ok: true });
+}

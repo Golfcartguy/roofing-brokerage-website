@@ -1,0 +1,39 @@
+import Link from "next/link";
+import { disclosure, nav, site } from "@/lib/site";
+
+export default function Footer() {
+  return (
+    <footer className="bg-charcoal text-white/80">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-3">
+        <div>
+          <p className="font-display text-lg font-bold text-white">{site.name}</p>
+          <p className="mt-2 text-sm">{site.tagline}</p>
+          <p className="mt-1 text-sm">Serving {site.serviceArea}</p>
+        </div>
+        <div>
+          <p className="text-sm font-semibold uppercase tracking-wider text-white">Explore</p>
+          <ul className="mt-3 space-y-2 text-sm">
+            {nav.map((n) => (
+              <li key={n.href}>
+                <Link href={n.href} className="hover:text-white">{n.label}</Link>
+              </li>
+            ))}
+            <li><Link href="/request" className="hover:text-white">Request Roofing Assistance</Link></li>
+          </ul>
+        </div>
+        <div>
+          <p className="text-sm font-semibold uppercase tracking-wider text-white">Contact</p>
+          <ul className="mt-3 space-y-2 text-sm">
+            <li><a href={`tel:${site.phone.replace(/\D/g, "")}`} className="hover:text-white">{site.phone}</a></li>
+            <li><a href={`mailto:${site.email}`} className="hover:text-white">{site.email}</a></li>
+          </ul>
+        </div>
+      </div>
+      <div className="border-t border-white/10">
+        <p className="mx-auto max-w-6xl px-5 py-6 text-xs leading-relaxed text-white/60">
+          {disclosure} © {new Date().getFullYear()} {site.name}.
+        </p>
+      </div>
+    </footer>
+  );
+}
