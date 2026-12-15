@@ -8,7 +8,9 @@ import { LEAD_STATUSES, STATUS_LABELS, formatDate, isLeadStatus, serviceLabel, t
 
 export const metadata: Metadata = { title: "Leads" };
 
-type Row = Pick<Lead, "id" | "created_at" | "status" | "name" | "phone" | "zip" | "property_type" | "service">;
+type Row = Pick<Lead, "id" | "created_at" | "status" | "name" | "phone" | "zip" | "property_type" | "service"> & {
+  contractors: { name: string; company: string | null } | null;
+};
 
 export default async function LeadsPage({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
   const { status } = await searchParams;
@@ -17,12 +19,12 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
 
   let query = supabase
     .from("leads")
-    .select("id, created_at, status, name, phone, zip, property_type, service")
+    .select("id, created_at, status, name, phone, zip, property_type, service, contractors(name, company)")
     .order("created_at", { ascending: false })
     .limit(200);
   if (filter) query = query.eq("status", filter);
   const { data, error } = await query;
-  const leads = (data ?? []) as Row[];
+  const leads = (data ?? []) as unknown as Row[];
 
   const { data: counts } = await supabase.from("leads").select("status");
   const countBy = (s: string) => (counts ?? []).filter((r) => r.status === s).length;
@@ -66,6 +68,9 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
               <span className="mt-1 block text-sm text-slate-soft">
                 {serviceLabel(l.service)} · {l.property_type ?? "—"} · ZIP {l.zip ?? "—"} · {formatDate(l.created_at, true)}
               </span>
+              {l.contractors && (
+                <span className="mt-0.5 block text-sm text-brand-700">→ {l.contractors.company || l.contractors.name}</span>
+              )}
             </Link>
             <div className="flex items-center gap-3">
               <a href={`tel:${l.phone.replace(/\D/g, "")}`} className="text-sm font-semibold text-brand-600">{l.phone}</a>
