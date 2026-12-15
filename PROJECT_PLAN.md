@@ -41,7 +41,7 @@ This is the source of truth for the project. Codex reads `AGENTS.md`, which poin
 | Thank-you page | `/thank-you` | ✅ Built |
 | Lead API | `/api/lead` | ✅ Built (email + log) |
 | Privacy Policy / Terms | `/privacy`, `/terms` | ✅ Built (draft, needs legal review) |
-| Service-area pages (Slidell, Mandeville, Covington…) | `/areas/[city]` | ⬜ Phase 3 (SEO) |
+| Service-area pages (Slidell, Mandeville, Covington…) | `/areas/[city]` | ✅ Built (8 Louisiana cities; add more in `lib/areas.ts`) |
 
 ## 5. Lead form fields
 

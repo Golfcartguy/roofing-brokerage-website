@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Check, CtaBand, RooflineArt } from "@/components/Blocks";
+import { areas } from "@/lib/areas";
 import { site } from "@/lib/site";
 
 const steps = [
@@ -120,6 +121,29 @@ export default function Home() {
             </div>
           ))}
         </dl>
+      </section>
+
+      {/* Areas we serve */}
+      <section className="bg-sand">
+        <div className="mx-auto max-w-6xl px-5 py-20">
+          <div className="max-w-2xl">
+            <h2 className="font-display text-3xl font-bold md:text-4xl">Areas we serve</h2>
+            <p className="mt-3 text-lg text-slate-soft">We refer roofing contractors across {site.serviceArea}, including these communities.</p>
+          </div>
+          <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {areas.map((a) => (
+              <li key={a.slug}>
+                <Link href={`/areas/${a.slug}`} className="group flex items-center justify-between rounded-xl border border-charcoal/10 bg-white px-5 py-4 transition hover:border-brand-200 hover:shadow-md">
+                  <span>
+                    <span className="block font-display font-bold group-hover:text-brand-700">{a.city}, {a.state}</span>
+                    <span className="block text-xs text-slate-soft">{a.parish}</span>
+                  </span>
+                  <span className="text-brand-600" aria-hidden="true">→</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <CtaBand />
