@@ -12,7 +12,8 @@ Roofing **referral brokerage** lead-generation site. Next.js (App Router) + Type
 
 ## Structure
 - `lib/site.ts` — business name, phone, service area, disclosure text. Use these values; never hard-code the business name or phone elsewhere.
-- `app/` — pages (one folder per route). `app/api/lead/route.ts` handles the form.
+- `app/(site)/` — public website pages (one folder per route). `app/api/lead/route.ts` handles the form.
+- `app/admin/` — private owner dashboard (Supabase login). `proxy.ts` guards it; `lib/admin/auth.ts` `requireAdmin()` must be called by every admin page and server action. Database schema: `supabase/schema.sql`.
 - `components/` — shared UI (`Header`, `Footer`, `Blocks`, `LeadForm`)
 - `app/globals.css` — design tokens (colors, fonts) and button/field classes
 
