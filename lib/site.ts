@@ -11,12 +11,15 @@ export const site = {
   homeBase: "Slidell, LA",
   serviceArea: "Louisiana and Mississippi",
   url: "https://roofing-brokerage-website.vercel.app",
+  // How soon we aim to call back after a request (shown on the FAQ page). Change it to match what you can promise.
+  responseTime: "within one business day",
 };
 
 export const nav = [
   { href: "/residential", label: "Residential" },
   { href: "/commercial", label: "Commercial" },
   { href: "/about", label: "How It Works" },
+  { href: "/faq", label: "FAQ" },
 ];
 
 // Shown in the footer and on the request form. Have this reviewed
