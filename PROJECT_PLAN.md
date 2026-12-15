@@ -39,6 +39,7 @@ This is the source of truth for the project. Codex reads `AGENTS.md`, which poin
 | How It Works / About | `/about` | ✅ Built |
 | Request Roofing Assistance (lead form) | `/request` | ✅ Built |
 | Thank-you page | `/thank-you` | ✅ Built |
+| FAQ | `/faq` | ✅ Built |
 | Lead API | `/api/lead` | ✅ Built (email + log) |
 | Privacy Policy / Terms | `/privacy`, `/terms` | ✅ Built (draft, needs legal review) |
 | Service-area pages (Slidell, Mandeville, Covington…) | `/areas/[city]` | ✅ Built (8 Louisiana cities; add more in `lib/areas.ts`) |
