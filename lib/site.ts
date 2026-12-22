@@ -15,11 +15,21 @@ export const site = {
   responseTime: "within one business day",
 };
 
+// ABOUT ME page (/about-me). Fill these in with your own details.
+// Leave a field empty ("") and the page simply leaves that part out.
+export const owner = {
+  name: "", // your first name, e.g. "Alex"
+  photo: "", // a photo of you: put the file in the /public folder and write its name here, e.g. "/owner.jpg"
+  // Your story, one paragraph per line. Why you started the business, your background, your ties to the area.
+  story: [] as string[],
+};
+
 export const nav = [
   { href: "/residential", label: "Residential" },
   { href: "/commercial", label: "Commercial" },
   { href: "/about", label: "How It Works" },
   { href: "/faq", label: "FAQ" },
+  { href: "/about-me", label: "About Me" },
 ];
 
 // Shown in the footer and on the request form. Have this reviewed

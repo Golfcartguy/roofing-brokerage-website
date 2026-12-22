@@ -106,6 +106,8 @@ Go to `your-site/admin` (for example `roofing-brokerage-website.vercel.app/admin
 ## Changing the basics yourself
 Edit **`lib/site.ts`** on GitHub (click the file → pencil icon → Commit). Business name, phone, email and service area update on every page. Vercel redeploys automatically.
 
+**About Me page:** in the same file, fill in `owner`: your first name, your story (one paragraph per line in quotes) and, optionally, a photo. For the photo, upload it to a `public` folder in the repository (e.g. `public/owner.jpg`) and set `photo: "/owner.jpg"`. Until you add a photo, the page shows your first initial in a blue circle.
+
 ## Running it locally (optional)
 Needs Node.js 20+.
 ```bash

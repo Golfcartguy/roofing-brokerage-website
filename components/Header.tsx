@@ -39,12 +39,14 @@ export default function Header() {
       </div>
 
       {/* Mobile nav */}
-      <nav className="flex justify-center gap-6 border-t border-charcoal/5 py-2 md:hidden">
-        {nav.map((item) => (
-          <Link key={item.href} href={item.href} className="text-sm font-medium text-slate-soft">
-            {item.label}
-          </Link>
-        ))}
+      <nav className="overflow-x-auto border-t border-charcoal/5 md:hidden">
+        <div className="mx-auto flex w-max gap-3 whitespace-nowrap px-3 py-2">
+          {nav.map((item) => (
+            <Link key={item.href} href={item.href} className="text-[13px] font-medium text-slate-soft">
+              {item.label}
+            </Link>
+          ))}
+        </div>
       </nav>
     </header>
   );
