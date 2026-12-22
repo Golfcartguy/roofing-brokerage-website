@@ -56,7 +56,36 @@ Customers can attach up to 5 photos (10 MB each) to their request. The photos ar
 
 To delete photos later (for example, after a job is done), open the Blob store's **Browser** tab, select the files and delete them.
 
-### Step 5 — Connect Codex
+### Step 5 — Set up the owner dashboard (Supabase)
+The private dashboard at `/admin` keeps every lead, your contractors and your referral earnings in a free **Supabase** database. Lead emails keep working either way.
+
+**A. Create the database**
+1. Sign up at **supabase.com** and click **New project**. Pick a name (e.g. `roofing-broker`), set a database password (save it somewhere safe), choose the **East US** region, and click **Create new project**. Wait a minute or two.
+2. In the left menu, open **SQL Editor → New query**.
+3. On GitHub, open `supabase/schema.sql` in this repository, copy everything, paste it into the editor and click **Run**. You should see "Success. No rows returned."
+
+**B. Create your login (only you)**
+1. Open **Authentication → Sign In / Providers**. Under **Email**, make sure email sign-in is on, then turn **off** "Allow new users to sign up" and click **Save**. This stops strangers from creating accounts.
+2. Open **Authentication → Users → Add user → Create new user**. Enter your email and a strong password, check **Auto Confirm User**, and click **Create user**.
+3. Go back to **SQL Editor → New query**, paste this with your email, and click **Run**:
+   ```sql
+   insert into admins (email) values ('you@example.com');
+   ```
+   Only emails in the `admins` table can see or change dashboard data, even if someone else gets a login.
+
+**C. Connect it to the website**
+1. In Supabase, open **Project Settings → API Keys** (and **Data API** for the URL). Copy:
+   - the **Project URL**
+   - the **Publishable** key (older projects call it **anon**)
+   - the **Secret** key (older projects call it **service_role**). Keep this one private.
+2. In Vercel: **Project → Settings → Environment Variables**, add:
+   - `NEXT_PUBLIC_SUPABASE_URL` = the Project URL
+   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` = the Publishable key (or name it `NEXT_PUBLIC_SUPABASE_ANON_KEY` if it's the anon key)
+   - `SUPABASE_SECRET_KEY` = the Secret key (or name it `SUPABASE_SERVICE_ROLE_KEY` if it's the service_role key)
+3. Go to **Deployments → ⋯ on the latest → Redeploy**.
+4. Submit a test request on the website. In Supabase, open **Table Editor → leads**: your test should be there.
+
+### Step 6 — Connect Codex
 1. In Codex, connect your GitHub account and select the `roofing-brokerage-website` repo.
 2. Codex automatically reads `AGENTS.md`, which tells it the rules and points to `PROJECT_PLAN.md`.
 3. Give it one task at a time, for example:
