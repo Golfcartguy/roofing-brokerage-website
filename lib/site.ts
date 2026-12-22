@@ -18,10 +18,14 @@ export const site = {
 // ABOUT ME page (/about-me). Fill these in with your own details.
 // Leave a field empty ("") and the page simply leaves that part out.
 export const owner = {
-  name: "", // your first name, e.g. "Alex"
+  name: "Gary", // your first name
   photo: "", // a photo of you: put the file in the /public folder and write its name here, e.g. "/owner.jpg"
   // Your story, one paragraph per line. Why you started the business, your background, your ties to the area.
-  story: [] as string[],
+  story: [
+    "I've worked in real estate and construction for over 25 years. In that time I've watched property owners get a bad deal again and again, because they have no way to know who to trust. Who has insurance? Who is licensed? Is the price fair? Will the crew even show up?",
+    "That's why I built this site. I've handpicked roofing contractors I know are trustworthy and dependable, and I have them compete for your job so you get a fair price. In most cases, that's a better price than you'd get by calling them on your own.",
+    "It costs you nothing. Reach out, and I'll connect you with a contractor who will give you an honest, fair quote on your roof.",
+  ] as string[],
 };
 
 export const nav = [
