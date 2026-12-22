@@ -85,6 +85,10 @@ The private dashboard at `/admin` keeps every lead, your contractors and your re
 3. Go to **Deployments → ⋯ on the latest → Redeploy**.
 4. Submit a test request on the website. In Supabase, open **Table Editor → leads**: your test should be there.
 
+**D. Use the dashboard**
+Go to `your-site/admin` (for example `roofing-brokerage-website.vercel.app/admin`) and sign in with the email and password from part B. Search engines are told not to list these pages.
+- **Leads:** every request, newest first. Filter by status, change a lead's status from the list, and open a lead to see all its details, photos and your private notes.
+
 ### Step 6 — Connect Codex
 1. In Codex, connect your GitHub account and select the `roofing-brokerage-website` repo.
 2. Codex automatically reads `AGENTS.md`, which tells it the rules and points to `PROJECT_PLAN.md`.
