@@ -89,6 +89,8 @@ The private dashboard at `/admin` keeps every lead, your contractors and your re
 Go to `your-site/admin` (for example `roofing-brokerage-website.vercel.app/admin`) and sign in with the email and password from part B. Search engines are told not to list these pages.
 - **Leads:** every request, newest first. Filter by status, change a lead's status from the list, and open a lead to see all its details, photos and your private notes.
 - **Contractors:** add the roofers in your network with their license number, license and insurance expiry dates, services, areas and notes. Anyone whose license or insurance has expired or expires within 30 days is highlighted in yellow here and flagged at the top of the Leads page. Uncheck "Active" to stop assigning someone new work without losing their history.
+- **Referrals:** on a lead's page, choose the contractor you referred it to and record what you earned (a referral fee or a discount) and the amount. Choosing a contractor moves a New or Contacted lead to Referred; set it to Won or Lost when you hear back.
+- **Stats:** leads this month, conversion rate (Won ÷ all leads), total earned, earnings by contractor, and the last 6 months.
 
 ### Step 6 — Connect Codex
 1. In Codex, connect your GitHub account and select the `roofing-brokerage-website` repo.

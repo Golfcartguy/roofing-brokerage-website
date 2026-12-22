@@ -62,13 +62,13 @@ Pages above, lead form, email notification, disclosure in footer and form, mobil
 - ✅ Add `sitemap.ts` and `robots.ts` (plus social share image, favicon and LocalBusiness structured data)
 - ✅ Photo upload on the lead form (Vercel Blob; see README Step 4)
 
-### Phase 3 — Owner dashboard (private, login required)
+### Phase 3 — Owner dashboard (private, login required) ✅ Built (set up with README Step 5)
 Using **Supabase** (database + auth):
 - ✅ `leads` table: every form submission, with status (new → contacted → referred → won/lost). Schema in `supabase/schema.sql`
 - ✅ `contractors` table: name, company, phone, email, license #, license expiry, insurance expiry, service types, areas, notes
-- Assign a lead to a contractor; track referral fee / discount owed
+- ✅ Assign a lead to a contractor; track referral fee / discount earned
 - ✅ Alerts when a contractor's license or insurance is about to expire (30 days)
-- Simple reports: leads per month, conversion rate, revenue by contractor
+- ✅ Simple reports: leads per month, conversion rate, earnings by contractor (`/admin/stats`)
 
 ### Phase 4 — Grow
 Service-area SEO pages, reviews/testimonials (real ones only), blog with roofing tips, storm-response landing pages.
